@@ -118,7 +118,7 @@ def ingest_documents(docs_dir: str, chroma_persist_dir: str) -> dict:
 
     embeddings = OpenAIEmbeddings(
         model=settings.embedding_model,
-        api_key=settings.sandbox_api_key,
+        api_key=settings.openai_api_key,
     )
 
     collection = client.get_or_create_collection(

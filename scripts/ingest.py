@@ -27,8 +27,8 @@ def main():
     settings = get_settings()
     chroma_dir = args.chroma_dir or settings.chroma_persist_dir
 
-    if not settings.sandbox_api_key:
-        print("Error: sandbox_api_key not configured in .env", file=sys.stderr)
+    if not settings.openai_api_key:
+        print("Error: OPENAI_API_KEY not configured in .env", file=sys.stderr)
         sys.exit(1)
 
     print(f"Ingesting documents from: {docs_path}")

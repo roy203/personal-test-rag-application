@@ -4,14 +4,12 @@ from unittest.mock import patch
 
 
 def test_config_loads_env_variables():
-    """Config loads sandbox_api_key and sandbox_api_secret from .env."""
+    """Config loads OPENAI_API_KEY from .env."""
     from app.config import get_settings
 
     settings = get_settings()
-    assert settings.sandbox_api_key is not None
-    assert len(settings.sandbox_api_key) > 0
-    assert settings.sandbox_api_secret is not None
-    assert len(settings.sandbox_api_secret) > 0
+    assert settings.openai_api_key is not None
+    assert len(settings.openai_api_key) > 0
 
 
 def test_config_has_sensible_defaults():
