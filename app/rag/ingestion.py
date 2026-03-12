@@ -45,16 +45,19 @@ def is_malicious(metadata: dict, content: str) -> bool:
 def chunk_document(content: str, metadata: dict) -> list[dict]:
     """Split document content by ## section headers into chunks with metadata."""
     allowed_roles = metadata.get("allowed_roles", [])
-    if isinstance(allowed_roles, list):
-        allowed_roles_csv = ",".join(allowed_roles)
-    else:
-        allowed_roles_csv = str(allowed_roles)
+    if isinstance(allowed_roles, str):
+        allowed_roles = [r.strip() for r in allowed_roles.split(",")]
 
     base_meta = {
         "doc_id": metadata["doc_id"],
         "title": metadata["title"],
         "classification": metadata.get("classification", "internal"),
-        "allowed_roles": allowed_roles_csv,
+        "allowed_roles": ",".join(allowed_roles),
+        "role_Employee": "Employee" in allowed_roles,
+        "role_Procurement": "Procurement" in allowed_roles,
+        "role_Finance": "Finance" in allowed_roles,
+        "role_Legal": "Legal" in allowed_roles,
+        "role_Cyber": "Cyber" in allowed_roles,
     }
 
     sections = re.split(r"\n(?=## )", content)
@@ -140,6 +143,11 @@ def ingest_documents(docs_dir: str, chroma_persist_dir: str) -> dict:
             "section": chunk["section"],
             "classification": chunk["classification"],
             "allowed_roles": chunk["allowed_roles"],
+            "role_Employee": chunk.get("role_Employee", False),
+            "role_Procurement": chunk.get("role_Procurement", False),
+            "role_Finance": chunk.get("role_Finance", False),
+            "role_Legal": chunk.get("role_Legal", False),
+            "role_Cyber": chunk.get("role_Cyber", False),
         })
 
     batch_size = 50
