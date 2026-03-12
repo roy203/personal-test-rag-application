@@ -2,14 +2,14 @@
 
 ## Checklist
 
-- [ ] Step 1: Project scaffolding, configuration, and FastAPI skeleton
-- [ ] Step 2: Policy document corpus and document ingestion pipeline
-- [ ] Step 3: Role-filtered retrieval and policy Q&A with citations
-- [ ] Step 4: Mock ERP endpoints and LangChain tool definitions
-- [ ] Step 5: LangChain agent with tool-augmented procurement queries
-- [ ] Step 6: Chat UI frontend with role selection
-- [ ] Step 7: Request logging and observability
-- [ ] Step 8: End-to-end integration, prompt injection defense, and demo hardening
+- [x] Step 1: Project scaffolding, configuration, and FastAPI skeleton
+- [x] Step 2: Policy document corpus and document ingestion pipeline
+- [x] Step 3: Role-filtered retrieval and policy Q&A with citations
+- [x] Step 4: Mock ERP endpoints and LangChain tool definitions
+- [x] Step 5: LangChain agent with tool-augmented procurement queries
+- [x] Step 6: Chat UI frontend with role selection
+- [x] Step 7: Request logging and observability
+- [x] Step 8: End-to-end integration, prompt injection defense, and demo hardening
 
 ---
 
