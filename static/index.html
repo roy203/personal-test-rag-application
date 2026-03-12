@@ -1,14 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ops Policy &amp; Procurement Copilot</title>
     <link rel="stylesheet" href="/static/style.css">
 </head>
+
 <body>
-    <h1>Ops Policy &amp; Procurement Copilot</h1>
-    <p>Chat UI coming soon</p>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Ops Policy &amp; Procurement Copilot</h1>
+            <div class="role-selector">
+                <label for="role-select">Role:</label>
+                <select id="role-select">
+                    <option value="Employee">Employee</option>
+                    <option value="Procurement">Procurement</option>
+                    <option value="Finance">Finance</option>
+                    <option value="Legal">Legal</option>
+                </select>
+            </div>
+        </header>
+        <main class="chat-area" id="chat-area">
+        </main>
+        <footer class="input-area">
+            <form id="chat-form" autocomplete="off">
+                <textarea id="query-input" placeholder="Ask a question about policies or procurement..."
+                    rows="1"></textarea>
+                <button type="submit" id="send-btn" title="Send">&#9654;</button>
+            </form>
+        </footer>
+    </div>
     <script src="/static/app.js"></script>
 </body>
+
 </html>
