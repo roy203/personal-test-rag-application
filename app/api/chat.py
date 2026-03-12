@@ -1,10 +1,10 @@
 import logging
-import time
 
 from fastapi import APIRouter, HTTPException
 
 from app.models.schemas import ChatRequest, ChatResponse, Citation, ToolUsage
 from app.rag.agent import CopilotChain
+from app.logging.logger import log_request
 
 logger = logging.getLogger(__name__)
 
@@ -34,6 +34,15 @@ async def chat(request: ChatRequest):
             ToolUsage(**t) for t in result["tools_used"]
         ]
 
+        log_request({
+            "query": request.query,
+            "role": request.role,
+            "retrieved_doc_ids": [c.doc_id for c in citations],
+            "tools_called": [t.tool for t in tools_used],
+            "latency_ms": result["latency_ms"],
+            "status": "success",
+        })
+
         return ChatResponse(
             answer=result["answer"],
             citations=citations,
@@ -42,4 +51,10 @@ async def chat(request: ChatRequest):
         )
     except Exception as e:
         logger.error("Chat endpoint error: %s", str(e))
+        log_request({
+            "query": request.query,
+            "role": request.role,
+            "status": "error",
+            "error": str(e),
+        })
         raise HTTPException(status_code=500, detail=str(e))

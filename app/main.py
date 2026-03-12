@@ -7,8 +7,11 @@ from fastapi.staticfiles import StaticFiles
 
 from app.api.chat import router as chat_router
 from app.api.mock_erp import router as erp_router
+from app.logging.logger import setup_logging
 
 STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
+
+setup_logging()
 
 app = FastAPI(title="Ops Policy & Procurement Copilot")
 
