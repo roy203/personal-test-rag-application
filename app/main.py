@@ -6,6 +6,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.api.chat import router as chat_router
+from app.api.mock_erp import router as erp_router
 
 STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
 
@@ -20,6 +21,7 @@ app.add_middleware(
 )
 
 app.include_router(chat_router)
+app.include_router(erp_router)
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 
