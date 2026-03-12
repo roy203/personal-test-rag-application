@@ -16,8 +16,8 @@ The project uses Python 3.10.17 with pipenv for dependency management. The Pipfi
 1. Create all application directories: `app/`, `app/api/`, `app/rag/`, `app/models/`, `app/logging/`, `docs/`, `static/`, `scripts/`, `tests/`, `logs/`
 2. Create `__init__.py` files in all Python packages: `app/`, `app/api/`, `app/rag/`, `app/models/`, `app/logging/`, `tests/`
 3. Add required dependencies to Pipfile under `[packages]`: `fastapi`, `uvicorn[standard]`, `langchain`, `langchain-openai`, `langchain-community`, `chromadb`, `python-dotenv`, `pydantic`, `pydantic-settings`, `httpx`, `pyyaml`, `python-frontmatter`
-4. Add dev dependencies to Pipfile under `[dev-packages]`: `pytest`, `pytest-asyncio`, `httpx` (for TestClient)
-5. Run `pipenv install` to generate/update `Pipfile.lock`
+4. Add dev dependencies to Pipfile under `[dev-packages]`: `pytest`, `pytest-asyncio`, `httpx`
+5. Run `pipenv install --dev` to generate/update `Pipfile.lock`
 
 ## Dependencies
 - Existing Pipfile in project root (Python 3.10.17, pipenv configured)
