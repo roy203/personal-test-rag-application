@@ -15,6 +15,15 @@ class ChatRequest(BaseModel):
     query: str
     role: str
 
+    @field_validator("query")
+    @classmethod
+    def validate_query(cls, v: str) -> str:
+        if not v or not v.strip():
+            raise ValueError("Query cannot be empty")
+        if len(v) > 1000:
+            raise ValueError("Query too long (max 1000 characters)")
+        return v.strip()
+
     @field_validator("role")
     @classmethod
     def validate_role(cls, v: str) -> str:
